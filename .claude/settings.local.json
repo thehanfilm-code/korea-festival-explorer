@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code} in %{time_total}s\\\\n\" http://localhost:3000/)",
+      "Bash(curl -s -o /dev/null -w \"map HTTP %{http_code}\\\\n\" http://localhost:3000/map)",
+      "Bash(curl -s -o /dev/null -w \"favorites HTTP %{http_code}\\\\n\" http://localhost:3000/favorites)",
+      "Bash(curl -s -o /dev/null -w \"detail HTTP %{http_code}\\\\n\" http://localhost:3000/festivals/jinju-lantern)",
+      "Bash(netstat -ano)",
+      "Bash(taskkill //F //PID 38620)",
+      "Bash(curl -s \"http://localhost:3000/api/festivals?maxPages=1&numOfRows=5\" -w \"\\\\nHTTP %{http_code}\\\\n\")",
+      "Bash(curl -s \"http://localhost:3000/api/festivals?maxPages=1&numOfRows=5&eventStartDate=20260101\" -w \"\\\\n[HTTP %{http_code}]\\\\n\")",
+      "Bash(python -c \"import sys,json; d=json.loads\\(sys.stdin.readline\\(\\)\\); print\\(f\\\\\"ok={d['ok']} count={d['count']}\\\\\"\\); [print\\(f\\\\\"  {f['region']:4} | {f['startDate']} ~ {f['endDate']} | {f['name']}\\\\\"\\) for f in d['festivals']]\")",
+      "Bash(curl -s \"http://localhost:3000/api/festivals?maxPages=1&numOfRows=6&eventStartDate=20260101\" -w \"\\\\n[HTTP %{http_code}]\\\\n\")",
+      "Bash(node -e \"let s='';process.stdin.on\\('data',d=>s+=d\\);process.stdin.on\\('end',\\(\\)=>{const d=JSON.parse\\(s.split\\('\\\\n'\\)[0]\\);console.log\\('ok='+d.ok+' count='+d.count\\);d.festivals.forEach\\(f=>console.log\\('  '+f.region.padEnd\\(3\\)+' | '+f.startDate+' ~ '+f.endDate+' | '+f.name\\)\\)}\\)\")",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code} / %{time_total}s\\\\n\" http://localhost:3000/)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://localhost:3000/map)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://localhost:3000/favorites)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://localhost:3000/festivals/tour-3112269)",
+      "Bash(curl -s -o /dev/null -w \"home HTTP %{http_code}\\\\n\" http://localhost:3000/)"
+    ]
+  }
+}
